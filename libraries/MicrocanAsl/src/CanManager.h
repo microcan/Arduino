@@ -5,7 +5,7 @@
 #include "AslTireX.h"
 #include "SubaruCan.h"
 
-// wrapper to manage the CAN connection toboth TireX and ShiftX3
+// wrapper to manage the CAN connection to both TireX and ShiftX3
 class CanManager
 {
 private:

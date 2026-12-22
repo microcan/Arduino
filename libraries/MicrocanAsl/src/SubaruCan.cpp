@@ -35,6 +35,11 @@ bool SubaruPassFilter(unsigned long id, int minTimeMs)
         // Serial.println("passed");
         return true;
       }
+      else
+      {
+        // Serial.println("failed");
+        return false;
+      }
     }
     // Serial.println("failed");
   }

@@ -35,7 +35,7 @@ float g_pMax = 10.0;
 bool displayOnTop = true;
 
 //number of zones and update freq for TireX
-int zones = 4;
+int zones = 8;
 int freq = 4;
 
 // scaleable display for tire patches
@@ -43,8 +43,8 @@ TireGraph patch(zones, ASL.TireX.Temps);
 
 // Some watched values to drive gauges and ShiftX display
 WatchedValue oilP("Oil Press", "Bar", 0, 10);
-WatchedValue oilT("Oil Temp", "deg C", 30, 55, 65, 120, 130, 150.0);
-WatchedValue waterT("Water", "deg C", 30, 55, 65, 120, 130, 150.0);
+WatchedValue oilT("Oil Temp", "deg C", 30, 55, 65, 110, 120, 130);
+WatchedValue waterT("Water", "deg C", 30, 55, 65, 110, 120, 130);
 // different watched values for RPM gauge vs shift lights as we want different
 // low ends on te gauge (0) vs shift lights (4000)
 WatchedValue rpm("RPM", "", 0, 500, 5133, 6266, 7000, 8000);
@@ -61,7 +61,7 @@ void OnShiftXButton(int button, bool down) {
   if (button == 0 && down) {
     patch.SetPrefs(40, 90);
   }
-  // scale thetre patches to full range
+  // scale the tire patches to full range
   if (button == 1 && down) {
     patch.SetPrefs(50, 80);
   }

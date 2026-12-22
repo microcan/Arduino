@@ -1,27 +1,5 @@
 #include "DigitalGauge.h"
 
-
-#define LEFT 210.0
-#define RIGHT -30.0
-#define SWEEP (LEFT - RIGHT)
-#define DEG2RAD 0.0174532925199
-#define SML_TICK_COUNT 16
-#define SML_TICK_INNER 0.94
-#define SML_TICK_OUTER 1.00
-#define LRG_TICK_COUNT 4
-#define LRG_TICK_INNER 0.92
-#define LRG_TICK_OUTER 0.99
-#define LRG_TICK_THICK 1.5
-#define NDL_LNTH 0.89
-#define NDL_BASE 0.2
-#define NDL_TIP 1.0
-#define TICK_LBL_RAD 0.75
-#define NAME_Y 0.6
-#define VALUE_Y 0.3
-#define UNIT_Y 0.35
-#define MAX_VAL_LNG 0.55
-#define MAX_VAL_SIZ 0.05
-
 DigitalGauge::DigitalGauge(WatchedValue &watched)
 {
   m_canvas = new M5Canvas(&M5.Lcd);
@@ -87,8 +65,6 @@ void DigitalGauge::Update()
 
 void DigitalGauge::DrawStatic()
 {
-  float angle, sinA, cosA, x0, y0, x1, y1, x2, y2, x3, y3;
-
   m_canvas->createSprite(m_w, m_h);
 
   m_canvas->fillSprite(TFT_BLACK);
@@ -113,7 +89,6 @@ void DigitalGauge::DrawStatic()
 
 void DigitalGauge::DrawDynamic()
 {
-    // draw the needle
   float value = m_watched->Normalized();
   float change = std::abs(m_oldValue - value);
   if (change < m_maxChange)
