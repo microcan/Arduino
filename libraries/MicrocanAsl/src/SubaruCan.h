@@ -13,11 +13,17 @@
 
 struct SubiValues
 {
+    // RPM 0- 8000
     float rpm;
+    // Oil temp -40 to 215 degrees C
     float oilTemp;
+    // Water temp -40 to 215 degrees C
     float waterTemp;
+    // True if clutch is pressed, false otherwise
     bool clutch;
+    // Speed in kph
     float speed;
+    // Gear 0-6, 0 is neutral
     int gear;
 };
 

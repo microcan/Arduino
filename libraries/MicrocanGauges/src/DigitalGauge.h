@@ -31,7 +31,7 @@ private:
 
 public:
     // Construct with the value to watch
-    // watched: the value that will place the needle, and set the number on the ticks from it the range
+    // watched: the value that will control the displayed number, bardgraphand color
     DigitalGauge(WatchedValue &watched);
 
     // Screen pixel size and placement for the gauge
